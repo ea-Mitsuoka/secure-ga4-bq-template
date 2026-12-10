@@ -1,10 +1,11 @@
 terraform {
-  required_version = ">= 1.5"
+  # Upper bound: the last release published before 2026-12-05 (HCSEC-2026-64).
+  required_version = ">= 1.5, <= 1.17.3"
 
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = ">= 5.0, < 8.0"
+      version = "7.46.1"
     }
   }
 

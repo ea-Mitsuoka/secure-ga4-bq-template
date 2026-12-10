@@ -22,6 +22,8 @@ jobs:
       # Runtime setup for this stack (runners ship neither terraform nor uv)
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
+          # Pinned to a release published before 2026-12-05 (HCSEC-2026-64).
+          terraform_version: "1.17.2"
           terraform_wrapper: false
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
       - uses: ./scripts/actions/setup-task
@@ -49,6 +51,8 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
+          # Pinned to a release published before 2026-12-05 (HCSEC-2026-64).
+          terraform_version: "1.17.2"
           terraform_wrapper: false
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
       - uses: ./scripts/actions/setup-task

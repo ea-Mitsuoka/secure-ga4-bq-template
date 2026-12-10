@@ -48,4 +48,3 @@ Thumbs.db
 *.tfvars
 *.tfvars.json
 crash.log
-.terraform.lock.hcl

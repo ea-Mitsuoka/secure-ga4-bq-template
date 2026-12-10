@@ -76,7 +76,7 @@ tasks:
         sh: find infra -name '*.tftest.hcl' -exec dirname {} \; | sort -u
     cmds:
       - for: { var: TEST_DIRS }
-        cmd: echo "Testing {{.ITEM}}..." && cd "{{.ITEM}}" && terraform init -backend=false -input=false >/dev/null && terraform test
+        cmd: echo "Testing {{.ITEM}}..." && cd "{{.ITEM}}" && terraform init -backend=false -input=false -lockfile=readonly >/dev/null && terraform test
       - cmd: |
           if find tests -path '*/integration/*' -name 'test_*.py' 2>/dev/null | grep -q .; then uv run pytest tests --ignore-glob="**/unit/**"; else echo "no python integration tests yet — unit tier is the gate"; fi
         silent: true
@@ -93,7 +93,7 @@ tasks:
         sh: find infra/envs -mindepth 1 -maxdepth 1 -type d | sort
     cmds:
       - for: { var: ENV_DIRS }
-        cmd: echo "Validating {{.ITEM}}..." && cd "{{.ITEM}}" && terraform init -backend=false -input=false >/dev/null && terraform validate
+        cmd: echo "Validating {{.ITEM}}..." && cd "{{.ITEM}}" && terraform init -backend=false -input=false -lockfile=readonly >/dev/null && terraform validate
       - uv lock --check
 
   run:
@@ -105,7 +105,7 @@ tasks:
     desc: Plan the selected env (ENV=dev by default; needs credentials + backend)
     dir: infra/envs/{{.ENV}}
     cmds:
-      - terraform init -input=false
+      - terraform init -input=false -lockfile=readonly
       - terraform plan
 
   # ---------------------------------------------------------------------------
