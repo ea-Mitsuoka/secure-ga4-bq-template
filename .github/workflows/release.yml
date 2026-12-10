@@ -44,6 +44,8 @@ jobs:
           ref: ${{ needs.release-please.outputs.tag_name || github.sha }}
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
         with:
+          # Pinned to a release published before 2026-12-05 (HCSEC-2026-64).
+          terraform_version: "1.17.2"
           terraform_wrapper: false
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
       - uses: ./scripts/actions/setup-task
